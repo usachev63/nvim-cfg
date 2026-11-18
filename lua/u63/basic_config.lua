@@ -152,10 +152,19 @@ local function setup_maps()
   setup_diagnostic_maps()
 end
 
+local function setup_filetypes()
+  vim.filetype.add({
+    extension = {
+      bst = "yaml"
+    },
+  })
+end
+
 function M.setup_all()
   setup_vim_opts()
   set_leader()
   setup_maps()
+  setup_filetypes()
 end
 
 return M
