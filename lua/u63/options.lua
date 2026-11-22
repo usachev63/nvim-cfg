@@ -12,6 +12,7 @@ local M = {}
 ---@field markdown Options_Markdown
 ---@field treesitter Options_Treesitter
 ---@field ultisnips Options_Ultisnips
+---@field rust Options_Rust
 
 ---@class Options_Cpp
 ---
@@ -42,6 +43,10 @@ local M = {}
 ---
 ---@field enabled boolean
 
+---@class Options_Rust
+---
+---@field enabled boolean
+
 ---Default u63-nvim-cfg options.
 ---
 ---@type Options
@@ -66,6 +71,9 @@ local default_options = {
     enabled = false,
   },
   ultisnips = {
+    enabled = false,
+  },
+  rust = {
     enabled = false,
   },
 }
