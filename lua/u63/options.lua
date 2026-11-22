@@ -11,6 +11,7 @@ local M = {}
 ---@field dap Options_Dap
 ---@field markdown Options_Markdown
 ---@field treesitter Options_Treesitter
+---@field ultisnips Options_Ultisnips
 
 ---@class Options_Cpp
 ---
