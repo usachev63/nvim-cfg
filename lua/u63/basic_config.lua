@@ -164,6 +164,10 @@ local function setup_maps()
   -- Switch with alternate file
   vim.keymap.set('n', '<BS>', '<C-^>')
 
+  vim.keymap.set({ 'n', 'v', 't' }, '<C-h>', '<C-\\><C-n><C-w>h')
+  vim.keymap.set({ 'n', 'v', 't' }, '<C-j>', '<C-\\><C-n><C-w>j')
+  vim.keymap.set({ 'n', 'v', 't' }, '<C-k>', '<C-\\><C-n><C-w>k')
+  vim.keymap.set({ 'n', 'v', 't' }, '<C-l>', '<C-\\><C-n><C-w>l')
   setup_goto_maps()
   setup_opt_toggle_maps()
   setup_diagnostic_maps()
