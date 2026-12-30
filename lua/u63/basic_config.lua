@@ -65,6 +65,7 @@ end
 
 ---Set <Space> as the leader key.
 local function set_leader()
+  vim.keymap.set('n', 'f', '<Nop>')
   vim.keymap.set('n', '<Space>', '<Nop>')
   vim.g.mapleader = ' '
   vim.g.maplocalleader = ' '
