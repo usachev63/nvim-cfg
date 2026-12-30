@@ -1,3 +1,32 @@
+local function lsp_setup_autofmt(bufnr, client_id)
+  local autofmt_augroup_name = 'u63/lsp_format/' .. bufnr
+  local autofmt_augroup = vim.api.nvim_create_augroup(autofmt_augroup_name, {})
+  local create_autocmd = function()
+    return vim.api.nvim_create_autocmd('BufWritePre', {
+      buffer = bufnr,
+      group = autofmt_augroup,
+      callback = function()
+        vim.lsp.buf.format {
+          bufnr = bufnr,
+          async = false,
+          id = client_id,
+        }
+      end,
+    })
+  end
+  vim.b.u63_lsp_autofmt_id = create_autocmd()
+  vim.keymap.set('n', 'yof', function()
+    if vim.b.u63_lsp_autofmt_id then
+      vim.api.nvim_del_autocmd(vim.b.u63_lsp_autofmt_id)
+      vim.b.u63_lsp_autofmt_id = nil
+      vim.print("[u63] autofmt disabled")
+    else
+      vim.b.u63_lsp_autofmt_id = create_autocmd()
+      vim.print("[u63] autofmt enabled")
+    end
+  end, { buffer = bufnr })
+end
+
 local function lsp_setup_buf_formatting(bufnr, client_id)
   vim.keymap.set('n', '<Leader>fm',
     function()
@@ -6,22 +35,7 @@ local function lsp_setup_buf_formatting(bufnr, client_id)
     { buffer = bufnr }
   )
 
-  local autofmt_augroup_name = 'u63/lsp_format/' .. bufnr
-  vim.api.nvim_create_autocmd('BufWritePre', {
-    buffer = bufnr,
-    group = vim.api.nvim_create_augroup(autofmt_augroup_name, {}),
-    callback = function()
-      vim.lsp.buf.format {
-        bufnr = bufnr,
-        async = false,
-        id = client_id,
-      }
-    end,
-  })
-  vim.keymap.set('n', 'yof', function()
-    vim.print("[u63] disabled format-on-save")
-    vim.cmd('autocmd! ' .. autofmt_augroup_name)
-  end, { buffer = bufnr })
+  lsp_setup_autofmt(bufnr, client_id)
 end
 
 vim.diagnostic.config({
