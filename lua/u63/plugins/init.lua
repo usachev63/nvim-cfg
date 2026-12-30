@@ -28,4 +28,16 @@ return {
   },
   'google/vim-searchindex',
   'MTDL9/vim-log-highlighting',
+  {
+    'folke/which-key.nvim',
+    event = 'VeryLazy',
+    opts = {
+      triggers = {},
+      plugins = {
+        marks = true,     -- on by default
+        registers = true, -- on by default
+        spelling = { enabled = true, },
+      },
+    },
+  }
 }
