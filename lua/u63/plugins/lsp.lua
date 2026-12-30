@@ -57,6 +57,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
     local client_id = args.data.client_id
     local client = vim.lsp.get_client_by_id(client_id)
 
+    vim.b.u63_lsp_enabled = true
+    vim.print(string.format("[u63] lsp attached to bufnr %s", bufnr))
+
     if not client:supports_method('textDocument/willSaveWaitUntil')
         and client:supports_method('textDocument/formatting') then
       lsp_setup_buf_formatting(bufnr, client_id)
@@ -69,6 +72,20 @@ vim.api.nvim_create_autocmd('LspAttach', {
 vim.lsp.config('*', {
   capabilities = require("cmp_nvim_lsp").default_capabilities()
 })
+
+local function lsp_toggle()
+  if not vim.b.u63_lsp_enabled then
+    vim.b.u63_lsp_enabled = true
+    vim.cmd 'lsp enable'
+    vim.print("[u63] lsp enabled for this buf")
+  else
+    vim.b.u63_lsp_enabled = false
+    vim.cmd 'lsp disable'
+    vim.print("[u63] lsp disabled for this buf")
+  end
+end
+
+vim.keymap.set('n', 'yol', lsp_toggle)
 
 return {
   { "neovim/nvim-lspconfig" },
