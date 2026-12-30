@@ -120,6 +120,15 @@ local function setup_opt_toggle_maps()
   vim.keymap.set('n', 'yow', function()
     vim.o.wrap = not vim.o.wrap
   end)
+  vim.keymap.set('n', 'yox', function()
+    if vim.o.syntax ~= "OFF" then
+      vim.o.syntax = "OFF"
+      vim.print("[u63] syntax off")
+    else
+      vim.o.syntax = "ON"
+      vim.print("[u63] syntax on")
+    end
+  end)
 end
 
 local function setup_diagnostic_maps()
